@@ -20,7 +20,7 @@ if (!$esGerente) {
 }
 
 // --- LÓGICA DE BORRADO ---
-$id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+$id = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT);
 $resultado = false;
 
 if ($id) {

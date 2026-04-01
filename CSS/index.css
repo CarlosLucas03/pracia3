@@ -219,6 +219,89 @@ ul, ol {
     line-height: 1.6;
 }
 
+/* Estilos específicos para pedidos-pendientes */
+.panel-camarero-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.usuario-resumen {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #f0e9e2;
+    padding: 8px 15px;
+    border-radius: 20px;
+}
+
+.titulo-seccion {
+    margin-top: 40px;
+    color: #333;
+    border-bottom: 2px solid #ccc;
+    padding-bottom: 8px;
+}
+
+.titulo-seccion.recepcion { color: #f39c12; }
+.titulo-seccion.cocina { color: #3498db; }
+.titulo-seccion.terminados { color: #2ecc71; }
+
+.seccion-pedidos {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.tarjeta-pedido {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    min-width: 250px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.header-pedido {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.pedido-numero { font-size: 1.4em; }
+
+.pedido-cliente {
+    font-size: 0.85em;
+    color: #666;
+}
+
+.pedido-lineas {
+    background: #f9f9f9;
+    padding: 10px;
+    border-radius: 5px;
+    font-size: 0.9em;
+}
+
+.pedido-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.boton-accion {
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.pedido-accion { margin: 0; }
+
+
 /* ===== IMÁGENES ===== */
 img {
     max-width: 100%;

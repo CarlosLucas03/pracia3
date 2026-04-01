@@ -55,25 +55,19 @@ function generarTarjetaPedido($pedido, $accion, $botonTexto, $botonColor) {
     }
     
     return <<<HTML
-    <div style="background:white;padding:15px;border-radius:10px;border:1px solid #ddd;min-width:250px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-            <strong style="font-size:1.5em;">#{$pedido->numero_pedido}</strong>
-            <span>{$tipo} {$hora}</span>
+    <div class="tarjeta-pedido">
+        <div class="header-pedido">
+            <strong class="pedido-numero">#{$pedido->numero_pedido}</strong>
+            <span class="pedido-tipo">{$tipo} {$hora}</span>
         </div>
-        <div style="font-size:0.85em;color:#666;margin-bottom:8px;">
-            Cliente: {$nombreClienteSanitizado}
-        </div>
-        <div style="background:#f9f9f9;padding:10px;border-radius:5px;margin-bottom:10px;font-size:0.9em;">
-            {$lineasHtml}
-        </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div class="pedido-cliente">Cliente: {$nombreClienteSanitizado}</div>
+        <div class="pedido-lineas">{$lineasHtml}</div>
+        <div class="pedido-footer">
             <strong>{$total} €</strong>
-            <form method="POST">
+            <form method="POST" class="pedido-accion">
                 <input type="hidden" name="pedido_id" value="{$pedido->id}">
                 <input type="hidden" name="accion" value="{$accion}">
-                <button type="submit" style="background:{$botonColor};color:white;border:none;padding:10px 20px;border-radius:5px;cursor:pointer;font-size:1em;">
-                    {$botonTexto}
-                </button>
+                <button type="submit" class="boton-accion" style="background:{$botonColor};">{$botonTexto}</button>
             </form>
         </div>
     </div>
@@ -101,28 +95,22 @@ $numListos = count($listosCocina);
 $numTerminados = count($terminados);
 
 $contenidoPrincipal = <<<HTML
-<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
-    <h1 style="margin:0;">Panel Camarero</h1>
-    <div style="display:flex;align-items:center;gap:10px;background:#f0e9e2;padding:8px 15px;border-radius:20px;">
-        <span style="font-size:1.5em;">👤</span>
+<div class="panel-camarero-header">
+    <h1>Panel Camarero</h1>
+    <div class="usuario-resumen">
+        <span class="icono-usuario">👤</span>
         <strong>{$avatarCamarero}</strong>
     </div>
 </div>
 
-<h2 style="color:#f39c12;">💰 Pendientes de Cobro ({$numRecibidos})</h2>
-<div style="display:flex;gap:15px;flex-wrap:wrap;margin-bottom:30px;">
-    {$recibidosHtml}
-</div>
+<h2 class="titulo-seccion recepcion">💰 Pendientes de Cobro ({$numRecibidos})</h2>
+<div class="seccion-pedidos">{$recibidosHtml}</div>
 
-<h2 style="color:#3498db;">📦 Listos desde Cocina ({$numListos})</h2>
-<div style="display:flex;gap:15px;flex-wrap:wrap;margin-bottom:30px;">
-    {$listosHtml}
-</div>
+<h2 class="titulo-seccion cocina">📦 Listos desde Cocina ({$numListos})</h2>
+<div class="seccion-pedidos">{$listosHtml}</div>
 
-<h2 style="color:#2ecc71;">✅ Listos para Entregar ({$numTerminados})</h2>
-<div style="display:flex;gap:15px;flex-wrap:wrap;margin-bottom:30px;">
-    {$terminadosHtml}
-</div>
+<h2 class="titulo-seccion terminados">✅ Listos para Entregar ({$numTerminados})</h2>
+<div class="seccion-pedidos">{$terminadosHtml}</div>
 HTML;
 
 if (empty($recibidosHtml) && empty($listosHtml) && empty($terminadosHtml)) {

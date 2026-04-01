@@ -28,36 +28,36 @@ class CategoriaDAO {
         }
         return null;
     }
-
+ 
     public function crear(CategoriaDTO $dto) {
         $conn = Aplicacion::getInstance()->getConexionBd();
-        $query = sprintf("INSERT INTO Categorias (nombre, descripcion, imagen) VALUES ('%s', '%s', '%s')",
-            $conn->real_escape_string($dto->nombre),
-            $conn->real_escape_string($dto->descripcion),
-            $conn->real_escape_string($dto->imagen)
-        );
-        if ($conn->query($query)) {
+        $stmt = $conn->prepare("INSERT INTO Categorias (nombre, descripcion, imagen) VALUES (?, ?, ?)");
+        $stmt->bind_param('sss', $dto->nombre, $dto->descripcion, $dto->imagen);
+        if ($stmt->execute()) {
             $dto->id = $conn->insert_id;
+            $stmt->close();
             return $dto;
         }
+        $stmt->close();
         return false;
     }
 
     public function actualizar(CategoriaDTO $dto) {
         $conn = Aplicacion::getInstance()->getConexionBd();
-        $query = sprintf("UPDATE Categorias SET nombre='%s', descripcion='%s', imagen='%s' WHERE id=%d",
-            $conn->real_escape_string($dto->nombre),
-            $conn->real_escape_string($dto->descripcion),
-            $conn->real_escape_string($dto->imagen),
-            $dto->id
-        );
-        return $conn->query($query);
+        $stmt = $conn->prepare("UPDATE Categorias SET nombre = ?, descripcion = ?, imagen = ? WHERE id = ?");
+        $stmt->bind_param('sssi', $dto->nombre, $dto->descripcion, $dto->imagen, $dto->id);
+        $result = $stmt->execute();
+        $stmt->close();
+        return $result;
     }
 
     public function borrar($id) {
         $conn = Aplicacion::getInstance()->getConexionBd();
-        $query = sprintf("DELETE FROM Categorias WHERE id=%d", $id);
-        return $conn->query($query);
+        $stmt = $conn->prepare("DELETE FROM Categorias WHERE id = ?");
+        $stmt->bind_param('i', $id);
+        $result = $stmt->execute();
+        $stmt->close();
+        return $result;
     }
 }
 ?>

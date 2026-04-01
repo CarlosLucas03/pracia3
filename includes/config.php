@@ -10,7 +10,7 @@ if (session_status() === PHP_SESSION_NONE) {
 
 
 define('RAIZ_APP', dirname(__DIR__));
-define('RUTA_BASE', '/Practica1');
+define('RUTA_BASE', '/practica3_conIA');
 define('RUTA_RAIZ', RUTA_BASE . '/');
 define('RUTA_CLASES', RAIZ_APP . '/includes/clases');
 define('RUTA_CSS', RUTA_BASE . '/css');

@@ -280,16 +280,18 @@ public static function buscaUsuarioPorId($id)
         
         error_log("buscaUsuarioPorId - ID recibido: " . $id);
         
-        $query = sprintf("SELECT nombreUsuario FROM Usuarios WHERE id = %d", $id);
-        error_log("Query: " . $query);
-        
-        $rs = $conn->query($query);
-        
+        $stmt = $conn->prepare("SELECT nombreUsuario FROM Usuarios WHERE id = ?");
+        $stmt->bind_param('i', $id);
+        $stmt->execute();
+        $rs = $stmt->get_result();
+
         if ($rs && $rs->num_rows > 0) {
             $fila = $rs->fetch_assoc();
             error_log("Usuario encontrado en BD: " . $fila['nombreUsuario']);
             $usuario = self::buscaUsuario($fila['nombreUsuario']);
             error_log("Resultado buscaUsuario: " . ($usuario ? 'OK' : 'NULL'));
+            $rs->free();
+            $stmt->close();
             return $usuario;
         } else {
             error_log("No se encontró usuario con ID: " . $id);
@@ -298,6 +300,7 @@ public static function buscaUsuarioPorId($id)
             }
         }
         
+        $stmt->close();
         return false;
         
     } catch (\Exception $e) {
@@ -313,21 +316,22 @@ public function cambiaRol($nuevoRolId)
         $conn = $app->getConexionBd();
         
         // Eliminar roles actuales
-        $queryDelete = sprintf("DELETE FROM UsuarioRoles WHERE usuario_id = %d", $this->id);
-        $conn->query($queryDelete);
+        $stmtDel = $conn->prepare("DELETE FROM UsuarioRoles WHERE usuario_id = ?");
+        $stmtDel->bind_param('i', $this->id);
+        $stmtDel->execute();
+        $stmtDel->close();
         
         // Insertar nuevo rol
-        $queryInsert = sprintf(
-            "INSERT INTO UsuarioRoles(usuario_id, rol_id) VALUES(%d, %d)",
-            $this->id,
-            $nuevoRolId
-        );
+        $stmtInsert = $conn->prepare("INSERT INTO UsuarioRoles(usuario_id, rol_id) VALUES(?, ?)");
+        $stmtInsert->bind_param('ii', $this->id, $nuevoRolId);
         
-        if ($conn->query($queryInsert)) {
+        if ($stmtInsert->execute()) {
+            $stmtInsert->close();
             // Recargar roles del usuario
             $this->cargaRoles();
             return true;
         }
+        $stmtInsert->close();
         
         return false;
         

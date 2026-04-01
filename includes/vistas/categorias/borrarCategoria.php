@@ -11,7 +11,7 @@ if (!esAdmin()) {
 }
 
 // 2. PROCESO DE BORRADO
-$id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+$id = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT);
 
 if ($id) {
     $service = new CategoriaAppService();

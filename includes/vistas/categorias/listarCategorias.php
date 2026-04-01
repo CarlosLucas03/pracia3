@@ -46,7 +46,10 @@ foreach ($categorias as $cat) {
         $contenidoPrincipal .= "
         <div style='margin-top: 15px; padding-top: 10px; border-top: 1px solid #eee;'>
             <a href='formularioCategoria.php?id={$cat->id}' class='btn-edit' style='color:#3498db; margin-right:10px;'>Editar</a>
-            <a href='borrarCategoria.php?id={$cat->id}' class='btn-delete' style='color:#e74c3c;' onclick='return confirm(\"¿Borrar categoría?\")'>Borrar</a>
+            <form action='borrarCategoria.php' method='POST' style='display:inline;' onsubmit='return confirm("¿Borrar categoría?");'>
+                <input type='hidden' name='id' value='{$cat->id}'>
+                <button type='submit' class='btn-delete' style='background:none;border:none;color:#e74c3c;cursor:pointer;'>Borrar</button>
+            </form>
         </div>";
     }
 

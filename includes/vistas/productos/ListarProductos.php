@@ -71,7 +71,10 @@ if (empty($productos)) {
                 $contenidoPrincipal .= "
                 <div style='margin-top: 10px; padding-top: 10px; border-top: 1px solid #eee; font-size: 0.8em;'>
                     <a href='formularioProducto.php?id={$p->id}' style='color:#3498db; margin-right:10px; text-decoration:none;'>Editar</a>
-                    <a href='borrarProductos.php?id={$p->id}' style='color:#e74c3c; text-decoration:none;' onclick='return confirm(\"¿Borrar producto?\")'>Borrar</a>
+                    <form action='borrarProductos.php' method='POST' style='display:inline;' onsubmit='return confirm("¿Borrar producto?");'>
+                        <input type='hidden' name='id' value='{$p->id}'>
+                        <button type='submit' style='background:none;border:none;color:#e74c3c;cursor:pointer;'>Borrar</button>
+                    </form>
                 </div>";
             }
 
